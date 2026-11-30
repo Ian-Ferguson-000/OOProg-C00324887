@@ -11,17 +11,17 @@ int main()
 	{
 		CombatUnit guard{60};
 		std::cout << "Health: " << guard.health() << '\n';
-		std::cout << "Attack: " << guard.attackPower();
+		std::cout << "Attack: " << guard.attackPower() << '\n';
 	}
 
-	std::cout << "\n\nArcher unit\n";
+	std::cout << "\nArcher unit\n";
 	{
 		Archer archer{80, 12};
 		std::cout << "Health: " << archer.health() << '\n';
-		std::cout << "Attack: " << archer.attackPower();
+		std::cout << "Attack: " << archer.attackPower() << '\n';
 	}
 
-	std::cout << "\n\nCopy and views\n";
+	std::cout << "\nCopy and views\n";
 	{
 		Archer archer{80, 12};
 		CombatUnit baseCopy{archer};
@@ -32,17 +32,17 @@ int main()
 		std::cout << "Copied attack: " << baseCopy.attackPower() << '\n';
 		std::cout << "Reference attack: " << baseView.attackPower() << '\n';
 		std::cout << "Pointer attack: " << pBase->attackPower() << '\n';
-		std::cout << "Original attack: " << archer.attackPower();
+		std::cout << "Original attack: " << archer.attackPower() << '\n';
 	}
 
-	std::cout << "\n\nKnown-object cast\n";
+	std::cout << "\nKnown-object cast\n";
 	{
 		Archer archer{75, 9};
 		CombatUnit* pUnit{&archer};
 		Archer* pRecovered{static_cast<Archer*>(pUnit)};
 
 		std::cout << "Base health: " << pUnit->health() << '\n';
-		std::cout << "Recovered attack: " << pRecovered->attackPower();
+		std::cout << "Recovered attack: " << pRecovered->attackPower() << '\n';
 	}
 
 	return 0;
